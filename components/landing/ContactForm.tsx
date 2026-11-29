@@ -1,5 +1,7 @@
 "use client";
 import { FormEvent, useState } from "react";
+import { CountryCombobox } from "@/components/landing/CountryCombobox";
+import { PhoneField } from "@/components/landing/PhoneField";
 
 type State = "idle" | "sending" | "sent" | "error";
 
@@ -41,7 +43,7 @@ export function ContactForm() {
       <label>Full name<input className="inp" name="name" required autoComplete="name" /></label>
       <label>Work email<input className="inp" type="email" name="email" required autoComplete="email" /></label>
       <label>Organisation<input className="inp" name="organisation" required autoComplete="organization" /></label>
-      <label>Phone (optional)<input className="inp" type="tel" name="phone" autoComplete="tel" /></label>
+      <label>Phone (optional)<PhoneField name="phone" /></label>
       <label>Organisation type
         <select className="inp" name="orgType" required defaultValue="">
           <option value="" disabled>Select…</option>
@@ -50,7 +52,9 @@ export function ContactForm() {
           <option>Drone operator</option><option>Other</option>
         </select>
       </label>
-      <label>Country<input className="inp" name="country" required autoComplete="country-name" /></label>
+      <label>Country
+        <CountryCombobox name="country" required />
+      </label>
       <label className="full">What do you need to monitor?<textarea className="inp" name="message" rows={4} placeholder="e.g. 40 transformers across 6 sites, monthly inspections" /></label>
       <label className="full consent"><input type="checkbox" name="consent" required style={{ width: 18, height: 18, marginTop: 1, accentColor: "#1F6FC0" }} />I agree to be contacted by Yitnen about my enquiry.</label>
       {state === "error" && <div role="alert" className="full" style={{ color: "#FCA5A5", fontSize: 14 }}>{error} — please try again.</div>}
