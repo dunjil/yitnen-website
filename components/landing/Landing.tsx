@@ -66,7 +66,7 @@ export default function Landing() {
         <div className="hero-fade" aria-hidden="true" />
         <div className="wrap hero-inner">
           <div className="hero-copy">
-            <div className="in lbl pill"><span className="dot" />Drone &amp; field operations platform</div>
+            <div className="in lbl pill"><span className="dot" />Spatial intelligence platform</div>
             <h1 className="in" style={{ animationDelay: ".1s" }}>Eyes on every site.<br /><span style={{ color: "#7CC4FA" }}>Action</span> on every finding.</h1>
             <p className="in" style={{ animationDelay: ".2s" }}>Yitnen is the command centre for the places that matter — map your sites and assets, fly drone missions, detect anomalies with AI, and dispatch your field teams, all from one screen.</p>
             <div className="in row" style={{ animationDelay: ".3s", marginTop: 36 }}>
@@ -150,6 +150,7 @@ export default function Landing() {
           <div className="lbl">The platform</div>
           <h2 className="h2">Ten modules. One operating picture.</h2>
           <p className="lead">Everything between “something looks wrong” and “it’s fixed, with proof” — in a single system your team actually uses.</p>
+          <p className="lead" style={{ marginTop: 10 }}>Every drone flight, asset and field report lands on the same map — that’s spatial intelligence: location-aware data turned into something your team can act on.</p>
         </div>
         <div className="modules">
           {MODULES.map(([t, d, icon]) => (
