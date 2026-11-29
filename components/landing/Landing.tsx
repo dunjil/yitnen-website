@@ -15,7 +15,7 @@ const Tick = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
 );
 
-const CAPS = ["GIS mapping", "Drone missions", "Live telemetry", "AI anomaly detection", "Field tasks", "GPS personnel tracking", "Proof of work", "Incident management", "Imagery & media", "Sites & assets"];
+const CAPS = ["GIS mapping", "Drone missions", "Live telemetry", "AI imagery review", "Field tasks", "GPS personnel tracking", "Proof of work", "Incident management", "Imagery & media", "Sites & assets"];
 
 const MODULES: [string, string, string][] = [
   ["GIS & mapping", "Every site, asset and boundary on one live map.", "M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"],
@@ -23,7 +23,7 @@ const MODULES: [string, string, string][] = [
   ["Drone missions", "Plan waypoints, dispatch and monitor flights in real time.", "M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 4l5 5M20 4l-5 5M4 20l5-5M20 20l-5-5M2 4h4M18 4h4M2 20h4M18 20h4"],
   ["Live telemetry", "Altitude, battery, GPS and attitude, streaming as it flies.", "M3 12h4l3-8 4 16 3-8h4"],
   ["Imagery & media", "Every capture geotagged, hashed and tied to its mission.", "M3 5h18v14H3zM8 10a1.5 1.5 0 1 0 0-.01M21 16l-5-5-9 8"],
-  ["AI anomaly detection", "Flags defects, anomalies and perimeter intrusions for human review.", "M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z"],
+  ["AI imagery review", "Analyzes captured images for possible concerns; an authorized person reviews findings before action.", "M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z"],
   ["Field tasks", "Assign, schedule and track work to completion.", "M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"],
   ["Personnel tracking", "Know which teams are on site, with GPS check-ins.", "M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 10m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"],
   ["Proof of work", "Time, place and photo evidence for every job done.", "M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M9 15l2 2 4-4"],
@@ -33,13 +33,13 @@ const MODULES: [string, string, string][] = [
 const STEPS = [
   ["01", "Map", "Register your sites and assets on the map, with the boundaries that matter."],
   ["02", "Fly", "Dispatch drone missions and field teams, and watch them live."],
-  ["03", "Detect", "AI flags anomalies in captured imagery for your team to confirm."],
-  ["04", "Act", "Assign the fix, track it to done and keep proof of every step."],
+  ["03", "Review", "AI can flag possible anomalies in captured imagery for an authorized person to confirm."],
+  ["04", "Act", "Create an alert from a confirmed finding, notify opted-in contacts and track the response."],
 ];
 
 const AUDIENCES = [
   { k: "ASSET OWNERS & UTILITIES", c: "#7CC4FA", t: "Keep critical infrastructure healthy and compliant.", pts: ["Inspect transformers, lines and substations without sending crews up first", "Catch defects early and prioritise repairs by severity", "Generate inspection reports your compliance team can file"] },
-  { k: "COMMUNITIES & SECURITY ORGANISATIONS", c: "#4ADE80", t: "Stay ahead of what’s happening around you.", pts: ["Automated intrusion detection with real-time situational awareness from the air and the ground", "Coordinate patrols and responders with live locations", "A clear record of every incident, response and outcome"] },
+  { k: "COMMUNITIES & SECURITY ORGANISATIONS", c: "#4ADE80", t: "Review site imagery and coordinate a human-led response.", pts: ["Analyze captured drone or field images for possible concerns", "Confirm a finding before raising an alert", "Send operator-triggered SMS or WhatsApp alerts to saved, opted-in site contacts when configured"] },
 ];
 
 const FACTORS = ["Number of sites and assets you monitor", "Mission and inspection frequency", "The modules your team needs", "Field team and user seats"];
@@ -68,7 +68,7 @@ export default function Landing() {
           <div className="hero-copy">
             <div className="in lbl pill"><span className="dot" />Spatial intelligence platform</div>
             <h1 className="in" style={{ animationDelay: ".1s" }}>Eyes on every site.<br /><span style={{ color: "#7CC4FA" }}>Action</span> on every finding.</h1>
-            <p className="in" style={{ animationDelay: ".2s" }}>Yitnen is the command centre for the places that matter — map your sites and assets, fly drone missions, detect anomalies with AI, and dispatch your field teams, all from one screen.</p>
+            <p className="in" style={{ animationDelay: ".2s" }}>Yitnen brings site and asset mapping, drone missions, inspection findings and field-task coordination into one operations workspace.</p>
             <div className="in row" style={{ animationDelay: ".3s", marginTop: 36 }}>
               <a href="#contact" className="btn btn-p">Speak to our team <span aria-hidden="true">→</span></a>
               <a href="#how" className="btn">See how it works</a>
@@ -99,9 +99,9 @@ export default function Landing() {
           </div>
           <div className="feat-text">
             <div className="lbl">Command centre</div>
-            <h2>Your whole operation on one screen.</h2>
-            <p>Whether you’re watching over a power network or a neighbourhood, see every site, drone feed and alert in one place — and act before small problems become big ones.</p>
-            <ul><li>— Live map of sites, assets and patrols</li><li>— Drone and camera feeds side by side</li><li>— Alerts and trends at a glance</li></ul>
+            <h2>Your operation, visible at a glance.</h2>
+            <p>See your asset map, active missions and configured video feeds together, with current alerts and findings alongside them.</p>
+            <ul><li>— Asset map with active mission status</li><li>— Up to four configured active mission feeds side by side</li><li>— Open alerts, findings and task status at a glance</li></ul>
           </div>
         </div>
 
@@ -129,18 +129,18 @@ export default function Landing() {
             <span className="corner" style={{ right: "3%", top: "5%", borderRightWidth: ".25cqw", borderTopWidth: ".25cqw" }} />
             <span className="corner" style={{ left: "3%", bottom: "5%", borderLeftWidth: ".25cqw", borderBottomWidth: ".25cqw" }} />
             <span className="corner" style={{ right: "3%", bottom: "5%", borderRightWidth: ".25cqw", borderBottomWidth: ".25cqw" }} />
-            <div className="detect"><span className="mono">PERIMETER · 6 detected</span></div>
+            <div className="detect"><span className="mono">IMAGE REVIEW · 1 CANDIDATE</span></div>
             <div className="float-card" style={{ left: "4.5%", top: "16%", width: "26%", animation: "none", fontSize: ".95cqw", borderColor: "rgba(251,191,36,.45)" }}>
-              <div className="k" style={{ color: "#FBBF24", fontSize: ".8cqw" }}>ALERT · NORTH FENCE</div>
-              <div style={{ color: "#E6EDF5", fontWeight: 600, marginTop: ".3cqw" }}>Activity at the perimeter</div>
-              <div style={{ color: "#9AA8BA" }}>Responders notified</div>
+              <div className="k" style={{ color: "#FBBF24", fontSize: ".8cqw" }}>POSSIBLE CONCERN</div>
+              <div style={{ color: "#E6EDF5", fontWeight: 600, marginTop: ".3cqw" }}>Captured image needs review</div>
+              <div style={{ color: "#9AA8BA" }}>Pending human confirmation</div>
             </div>
           </div>
           <div className="feat-text">
             <div className="lbl" style={{ color: "#4ADE80" }}>Community security</div>
-            <h2>See it before it reaches you.</h2>
-            <p>Drone patrols and automated intrusion detection flag activity at the perimeter the moment it happens, giving communities early warning so responders can move while there’s still time to act.</p>
-            <ul><li>— Aerial patrols over defined boundaries</li><li>— Instant alerts to the right people</li><li>— A full record of every incident</li></ul>
+            <h2>Review imagery. Act with confidence.</h2>
+            <p>Analyze images captured during a mission or field inspection for possible concerns. An authorized person reviews and confirms each finding before creating a site alert; sending is a separate operator action to opted-in contacts.</p>
+            <ul><li>— Image-based candidates, not automatic live-video detection</li><li>— Human confirmation before an alert is raised</li><li>— SMS or WhatsApp sending when providers and approved templates are configured</li></ul>
           </div>
         </div>
       </section>
