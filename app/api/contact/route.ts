@@ -12,7 +12,9 @@ export async function POST(req: Request) {
   try { body = await req.json(); } catch { return NextResponse.json({ error: "Invalid request" }, { status: 400 }); }
 
   // Honeypot filled → pretend success, drop silently.
-  if (typeof body.website === "string" && body.website.trim()) return NextResponse.json({ ok: true });
+  if (typeof body.hp_contact_token === "string" && body.hp_contact_token.trim()) {
+    return NextResponse.json({ ok: true });
+  }
 
   const clean: Record<string, string> = {};
   for (const k of [...REQUIRED, "phone", "message"]) {

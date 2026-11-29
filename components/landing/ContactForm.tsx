@@ -47,8 +47,12 @@ export function ContactForm() {
 
   return (
     <form className="form" onSubmit={onSubmit} noValidate={false}>
-      {/* honeypot: bots fill it, people never see it */}
-      <label className="hp" aria-hidden="true">Company website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+      {/* honeypot: bots fill it, people never see it. Field name/id avoid "website"/"url" so
+          browser autofill doesn't populate it for real visitors. */}
+      <label className="hp" aria-hidden="true">
+        Leave this field blank
+        <input name="hp_contact_token" id="hp_contact_token" tabIndex={-1} autoComplete="off" />
+      </label>
       <label>Full name<input className="inp" name="name" required autoComplete="name" /></label>
       <label>Work email<input className="inp" type="email" name="email" required autoComplete="email" /></label>
       <label>Organisation<input className="inp" name="organisation" required autoComplete="organization" /></label>
