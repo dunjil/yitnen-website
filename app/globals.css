@@ -3,27 +3,40 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+    --color-bg-ground: #0b0f14;
+    --color-bg-sunken: #0b1119;
+    --color-bg-panel: #111821;
+    --color-bg-raised: #172130;
+    --color-bg-nav: #0d131b;
+
+    --color-line-subtle: #1f2b3b;
+    --color-line-strong: #2a3a50;
+
+    --color-ink: #e6edf5;
+    --color-ink-soft: #c9d4e0;
+    --color-ink-muted: #9aa8ba;
+    --color-ink-label: #8b9bb0;
+
+    --color-action: #1f6fc0;
+    --color-action-hover: #2479cf;
+    --color-action-border: #2f80d3;
+    --color-action-link: #7cc4fa;
+
+    --color-ok: #4ade80;
+    --color-warn: #fbbf24;
+    --color-crit: #f87171;
+    --color-info: #7cc4fa;
   }
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  background: var(--color-bg-ground);
+  color: var(--color-ink);
 }
 
 @layer utilities {
