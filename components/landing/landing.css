@@ -104,6 +104,7 @@
 .yl .form .full{grid-column:1/-1}
 .yl .inp{width:100%;box-sizing:border-box;height:46px;background:#0B1119;border:1px solid var(--line2);border-radius:10px;color:var(--ink);padding:0 14px;font:inherit;font-size:15px}
 .yl textarea.inp{height:auto;padding:12px 14px;resize:vertical}
+.yl select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239AA8BA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 14px center;background-size:16px}
 .yl .inp:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(124,196,250,.2)}
 .yl .consent{flex-direction:row!important;align-items:flex-start;gap:10px!important;font-size:13px!important;font-weight:400!important;line-height:20px;color:var(--muted)}
 .yl .hp{position:absolute;left:-9999px}
