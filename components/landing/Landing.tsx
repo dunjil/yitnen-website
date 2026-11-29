@@ -23,7 +23,7 @@ const MODULES: [string, string, string][] = [
   ["Drone missions", "Plan waypoints, dispatch and monitor flights in real time.", "M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 4l5 5M20 4l-5 5M4 20l5-5M20 20l-5-5M2 4h4M18 4h4M2 20h4M18 20h4"],
   ["Live telemetry", "Altitude, battery, GPS and attitude, streaming as it flies.", "M3 12h4l3-8 4 16 3-8h4"],
   ["Imagery & media", "Every capture geotagged, hashed and tied to its mission.", "M3 5h18v14H3zM8 10a1.5 1.5 0 1 0 0-.01M21 16l-5-5-9 8"],
-  ["AI anomaly detection", "Flags defects and anomalies for human review.", "M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z"],
+  ["AI anomaly detection", "Flags defects, anomalies and perimeter intrusions for human review.", "M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z"],
   ["Field tasks", "Assign, schedule and track work to completion.", "M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"],
   ["Personnel tracking", "Know which teams are on site, with GPS check-ins.", "M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 10m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"],
   ["Proof of work", "Time, place and photo evidence for every job done.", "M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M9 15l2 2 4-4"],
@@ -39,7 +39,7 @@ const STEPS = [
 
 const AUDIENCES = [
   { k: "ASSET OWNERS & UTILITIES", c: "#7CC4FA", t: "Keep critical infrastructure healthy and compliant.", pts: ["Inspect transformers, lines and substations without sending crews up first", "Catch defects early and prioritise repairs by severity", "Generate inspection reports your compliance team can file"] },
-  { k: "COMMUNITIES & SECURITY ORGANISATIONS", c: "#4ADE80", t: "Stay ahead of what’s happening around you.", pts: ["Real-time situational awareness from the air and the ground", "Coordinate patrols and responders with live locations", "A clear record of every incident, response and outcome"] },
+  { k: "COMMUNITIES & SECURITY ORGANISATIONS", c: "#4ADE80", t: "Stay ahead of what’s happening around you.", pts: ["Automated intrusion detection with real-time situational awareness from the air and the ground", "Coordinate patrols and responders with live locations", "A clear record of every incident, response and outcome"] },
 ];
 
 const FACTORS = ["Number of sites and assets you monitor", "Mission and inspection frequency", "The modules your team needs", "Field team and user seats"];
@@ -139,7 +139,7 @@ export default function Landing() {
           <div className="feat-text">
             <div className="lbl" style={{ color: "#4ADE80" }}>Community security</div>
             <h2>See it before it reaches you.</h2>
-            <p>Drone patrols and perimeter monitoring give communities early warning, so responders can move while there’s still time to act.</p>
+            <p>Drone patrols and automated intrusion detection flag activity at the perimeter the moment it happens, giving communities early warning so responders can move while there’s still time to act.</p>
             <ul><li>— Aerial patrols over defined boundaries</li><li>— Instant alerts to the right people</li><li>— A full record of every incident</li></ul>
           </div>
         </div>
