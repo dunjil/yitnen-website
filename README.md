@@ -1,5 +1,13 @@
 This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
+## Contact form
+
+The contact form submits leads to the backend. Set the server-side
+`BACKEND_API_URL` variable to the backend origin or its `/api/v1` base URL
+before deploying (see `.env.example`). For local development, put this value
+in `.env.local`. If it is not configured or the backend cannot accept the lead,
+the form reports an error instead of showing a false success.
+
 ## Getting Started
 
 First, run the development server:

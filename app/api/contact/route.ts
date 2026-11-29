@@ -1,5 +1,5 @@
 // POST /api/contact — receives the landing-page enquiry form.
-// Delivery: forwarded to the Yitnen backend's /leads endpoint (shows up in the
+// Delivery: forwarded to the Yitnen backend's /api/v1/leads endpoint (shows up in the
 // back-office console). Optionally also set CONTACT_WEBHOOK_URL (Slack/Zapier/
 // Make/n8n/your CRM's inbound webhook) for a secondary notification.
 import { NextResponse } from "next/server";
@@ -25,9 +25,18 @@ export async function POST(req: Request) {
 
   const enquiry = { ...clean, source: "yitnen.xyz landing", receivedAt: new Date().toISOString() };
 
-  const apiUrl = process.env.BACKEND_API_URL;
-  if (apiUrl) {
-    const res = await fetch(`${apiUrl}/leads`, {
+  const configuredApiUrl = process.env.BACKEND_API_URL?.trim().replace(/\/+$/, "");
+  if (!configuredApiUrl) {
+    console.error("[contact] BACKEND_API_URL is not configured");
+    return NextResponse.json({ error: "Enquiries are temporarily unavailable" }, { status: 503 });
+  }
+
+  const apiUrl = configuredApiUrl.endsWith("/api/v1")
+    ? configuredApiUrl
+    : `${configuredApiUrl}/api/v1`;
+  let res: Response;
+  try {
+    res = await fetch(`${apiUrl}/leads`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -40,9 +49,13 @@ export async function POST(req: Request) {
         message: clean.message || undefined,
       }),
     });
-    if (!res.ok) return NextResponse.json({ error: "Could not send right now" }, { status: 502 });
-  } else {
-    console.warn("[contact] BACKEND_API_URL not set — enquiry not saved to the back office:", enquiry);
+  } catch (error) {
+    console.error("[contact] Backend lead request failed", error);
+    return NextResponse.json({ error: "Could not send right now" }, { status: 502 });
+  }
+  if (!res.ok) {
+    console.error(`[contact] Backend rejected lead with status ${res.status}`);
+    return NextResponse.json({ error: "Could not send right now" }, { status: 502 });
   }
 
   const hook = process.env.CONTACT_WEBHOOK_URL;
