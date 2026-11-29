@@ -10,15 +10,20 @@ export function CountryCombobox({
   name,
   required,
   placeholder = "Select…",
+  selectedCountry,
+  onCountryChange,
 }: {
   name: string;
   required?: boolean;
   placeholder?: string;
+  selectedCountry?: Country | null;
+  onCountryChange?: (country: Country) => void;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState<Country | null>(null);
+  const [localSelected, setLocalSelected] = useState<Country | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const selected = selectedCountry === undefined ? localSelected : selectedCountry;
 
   useEffect(() => {
     function onClick(e: MouseEvent) {
@@ -37,20 +42,22 @@ export function CountryCombobox({
       : COUNTRIES.filter((c) => c.name.toLowerCase().includes(query.trim().toLowerCase()));
 
   function choose(c: Country) {
-    setSelected(c);
+    if (selectedCountry === undefined) setLocalSelected(c);
+    onCountryChange?.(c);
     setOpen(false);
     setQuery("");
   }
 
   return (
     <div className="combo" ref={rootRef}>
-      <input type="hidden" name={name} value={selected?.name ?? ""} required={required} />
+      <input type="hidden" name={name} value={selected?.name ?? ""} />
       <button
         type="button"
         className="inp combo-btn"
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="listbox"
         aria-expanded={open}
+        aria-invalid={required && !selected ? true : undefined}
       >
         <span className="combo-val">
           {selected ? (

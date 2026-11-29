@@ -2,17 +2,26 @@
 import { FormEvent, useState } from "react";
 import { CountryCombobox } from "@/components/landing/CountryCombobox";
 import { PhoneField } from "@/components/landing/PhoneField";
+import type { Country } from "@/lib/countries";
 
 type State = "idle" | "sending" | "sent" | "error";
 
 export function ContactForm() {
   const [state, setState] = useState<State>("idle");
   const [error, setError] = useState("");
+  const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setState("sending"); setError("");
+    setError("");
     const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    if (!data.country) {
+      setError("Select a country or choose one in the phone field");
+      setState("error");
+      return;
+    }
+
+    setState("sending");
     try {
       const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Something went wrong");
@@ -43,7 +52,13 @@ export function ContactForm() {
       <label>Full name<input className="inp" name="name" required autoComplete="name" /></label>
       <label>Work email<input className="inp" type="email" name="email" required autoComplete="email" /></label>
       <label>Organisation<input className="inp" name="organisation" required autoComplete="organization" /></label>
-      <label>Phone (optional)<PhoneField name="phone" /></label>
+      <label>Phone (optional)
+        <PhoneField
+          name="phone"
+          selectedCountry={selectedCountry ?? undefined}
+          onCountryChange={setSelectedCountry}
+        />
+      </label>
       <label>Organisation type
         <select className="inp" name="orgType" required defaultValue="">
           <option value="" disabled>Select…</option>
@@ -53,7 +68,12 @@ export function ContactForm() {
         </select>
       </label>
       <label>Country
-        <CountryCombobox name="country" required />
+        <CountryCombobox
+          name="country"
+          required
+          selectedCountry={selectedCountry}
+          onCountryChange={setSelectedCountry}
+        />
       </label>
       <label className="full">What do you need to monitor?<textarea className="inp" name="message" rows={4} placeholder="e.g. 40 transformers across 6 sites, monthly inspections" /></label>
       <label className="full consent"><input type="checkbox" name="consent" required style={{ width: 18, height: 18, marginTop: 1, accentColor: "#1F6FC0" }} />I agree to be contacted by Yitnen about my enquiry.</label>

@@ -10,12 +10,21 @@ const DEFAULT_COUNTRY = COUNTRIES.find((c) => c.iso2 === "US")!;
  * `name` (e.g. "+234 8012345678"), so it drops into existing FormData-based
  * submit handlers like a normal <input>.
  */
-export function PhoneField({ name }: { name: string }) {
+export function PhoneField({
+  name,
+  selectedCountry,
+  onCountryChange,
+}: {
+  name: string;
+  selectedCountry?: Country;
+  onCountryChange?: (country: Country) => void;
+}) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [country, setCountry] = useState<Country>(DEFAULT_COUNTRY);
+  const [localCountry, setLocalCountry] = useState<Country>(DEFAULT_COUNTRY);
   const [number, setNumber] = useState("");
   const rootRef = useRef<HTMLDivElement>(null);
+  const country = selectedCountry ?? localCountry;
 
   useEffect(() => {
     function onClick(e: MouseEvent) {
@@ -34,7 +43,8 @@ export function PhoneField({ name }: { name: string }) {
       : COUNTRIES.filter((c) => c.name.toLowerCase().includes(query.trim().toLowerCase()));
 
   function choose(c: Country) {
-    setCountry(c);
+    if (selectedCountry === undefined) setLocalCountry(c);
+    onCountryChange?.(c);
     setOpen(false);
     setQuery("");
   }
